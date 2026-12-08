@@ -9,6 +9,7 @@ import Courses from "./pages/Courses/Courses";
 import CourseDetails from "./pages/CousrseDetails/CourseDetails";
 import Login from "./pages/Login/Login";
 import Register from "./pages/Register/Register";
+import About from "./pages/About/About";
 import NotFound from "./pages/NotFound/NotFound";
 
 // Lazy load heavy components for code splitting
@@ -44,6 +45,7 @@ export default function App() {
           <Route path="/courses/:id" element={<CourseDetails />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/about" element={<About />} />
 
           {/* student dashboard (protected) */}
           <Route
@@ -73,7 +75,7 @@ export default function App() {
           <Route
             path="/admin"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute requiredRole="admin">
                 <Suspense fallback={<LoadingSpinner />}>
                   <AdminDashboard />
                 </Suspense>
